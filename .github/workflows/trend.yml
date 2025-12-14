@@ -1,0 +1,21 @@
+name: Tech Trend to Slack
+
+on:
+  schedule:
+    - cron: "0 0 * * 1-5"   # 平日JST 9:00（UTC 0:00）※cronはUTC :contentReference[oaicite:13]{index=13}
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - run: npm ci
+      - run: npm start
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
